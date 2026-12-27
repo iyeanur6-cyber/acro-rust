@@ -51,7 +51,7 @@
 - **Legacy Linux Kernels / Filesystems:** Filesystems or kernels lacking `renameat2(RENAME_NOREPLACE)` fail safely without overwriting existing files.
 - **Rate Limiting:** Per-peer offer/pairing cooldowns and TTL cleanup for abandoned `.ferrying` files are planned for a future release.
 
-## v1.4.1 Security Release Notes
+## v1.0 Security Release Notes
 - **Audit CI Permissions Fixed:** Added `contents: read` and `checks: write` to `.github/workflows/audit.yml` so automated vulnerability scans complete cleanly and report status checks on GitHub.
 - **Verified Zero Known CVEs:** Dependency scan confirmed **0 known vulnerabilities** across 539 scanned crates (`lopdf 0.42.0`, `quick-xml 0.41.0`; vulnerable `quick-xml 0.30.0` removed via trimmed `eframe` features).
 - **Code & Documentation Alignment:** Removed the redundant `dirs::download_dir()` wrapper in `src/main.rs`, documented external runtime dependencies (`QPDF`, `Ghostscript`, `Tesseract`, `OpenSSL`, `LibreOffice`), and aligned the published `v1.4.1` tag with the updated `README.md` and `SECURITY.md`.
