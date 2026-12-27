@@ -1,0 +1,71 @@
+name: Release Cross-Platform Builds
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact: acro-rust-linux-x64.tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: acro-rust-windows-x64.zip
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            artifact: acro-rust-macos-arm64.tar.gz
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt update
+          sudo apt install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+            libxkbcommon-dev libssl-dev libgtk-3-dev libfontconfig1-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Package Linux
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          mkdir -p dist/libs
+          curl -L https://github.com/bblanchon/pdfium-binaries/releases/latest/download/pdfium-linux-x64.tgz | tar -xz -C dist/libs/
+          cp target/release/acro-rust dist/
+          tar -czf ${{ matrix.artifact }} -C dist .
+
+      - name: Package Windows
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          mkdir dist\libs\lib
+          Invoke-WebRequest -Uri "https://github.com/bblanchon/pdfium-binaries/releases/latest/download/pdfium-win-x64.tgz" -OutFile pdfium.tgz
+          tar -xzf pdfium.tgz -C dist\libs
+          Copy-Item target\release\acro-rust.exe dist\
+          Compress-Archive -Path dist\* -DestinationPath ${{ matrix.artifact }}
+
+      - name: Package macOS
+        if: matrix.os == 'macos-latest'
+        run: |
+          mkdir -p dist/libs
+          curl -L https://github.com/bblanchon/pdfium-binaries/releases/latest/download/pdfium-mac-arm64.tgz | tar -xz -C dist/libs/
+          cp target/release/acro-rust dist/
+          tar -czf ${{ matrix.artifact }} -C dist .
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact }}

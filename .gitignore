@@ -1,0 +1,8 @@
+target/
+/libs
+*.p12
+*.pem
+*.p7s
+*.pdf
+*.png
+*.jpg

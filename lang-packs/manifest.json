@@ -1,0 +1,19 @@
+{
+  "version": "1.5.0",
+  "base_url": "https://raw.githubusercontent.com/iyeanur6-cyber/acro-rust/main/lang-packs",
+  "languages": [
+    { "code": "de", "name": "German",     "native_name": "Deutsch",    "ocr": "deu.traineddata",     "rtl": false },
+    { "code": "zh", "name": "Chinese",    "native_name": "中文",        "ocr": "chi_sim.traineddata", "rtl": false },
+    { "code": "ja", "name": "Japanese",   "native_name": "日本語",      "ocr": "jpn.traineddata",     "rtl": false },
+    { "code": "ru", "name": "Russian",    "native_name": "Русский",    "ocr": "rus.traineddata",     "rtl": false },
+    { "code": "es", "name": "Spanish",    "native_name": "Español",    "ocr": "spa.traineddata",     "rtl": false },
+    { "code": "pt", "name": "Portuguese", "native_name": "Português",  "ocr": "por.traineddata",     "rtl": false },
+    { "code": "it", "name": "Italian",    "native_name": "Italiano",   "ocr": "ita.traineddata",     "rtl": false },
+    { "code": "ar", "name": "Arabic",     "native_name": "العربية",    "ocr": "ara.traineddata",     "rtl": true  },
+    { "code": "el", "name": "Greek",      "native_name": "Ελληνικά",   "ocr": "ell.traineddata",     "rtl": false },
+    { "code": "la", "name": "Latin",      "native_name": "Latina",     "ocr": "lat.traineddata",     "rtl": false },
+    { "code": "hi", "name": "Hindi",      "native_name": "हिन्दी",      "ocr": "hin.traineddata",     "rtl": false },
+    { "code": "ta", "name": "Tamil",      "native_name": "தமிழ்",      "ocr": "tam.traineddata",     "rtl": false },
+    { "code": "ur", "name": "Urdu",       "native_name": "اردو",       "ocr": "urd.traineddata",     "rtl": true  }
+  ]
+}
