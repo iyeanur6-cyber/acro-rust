@@ -141,9 +141,9 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
 ---
 
-## Security & Hardening (v1.4.0)
+## Security & Hardening (v1.0)
 
-AcroRust v1.4.0 incorporates end-to-end dependency, transport, and filesystem hardening:
+AcroRust v1.0 incorporates end-to-end dependency, transport, and filesystem hardening:
 
 - **Encrypted P2P Transport (AcroShare):** mDNS / DNS-SD discovery (`mdns-sd`) + QUIC over UDP (`quinn`) secured with **TLS 1.3** (`rustls`), self-signed X.509 device certs, fingerprint pinning, and 6-digit pairing confirmation.
 - **Dependency Vulnerabilities Resolved:**
@@ -170,7 +170,7 @@ Prebuilt binaries bundle the AcroRust executable and PDFium. Some optional featu
 | **OpenSSL** | `.acrolock` export & TSA | `sudo apt install openssl` | `brew install openssl` | Install via winget / OpenSSL build |
 | **LibreOffice** | Office-to-PDF conversion | `sudo apt install libreoffice` | `brew install --cask libreoffice` | Install from libreoffice.org |
 
-### v1.4.1 Security Release Notes
+### v1.0 Security Release Notes
 - **Clean Security Audit CI:** Added `permissions: { contents: read, checks: write }` to `.github/workflows/audit.yml` so `rustsec/audit-check` publishes GitHub Checks without permission errors (0 known vulnerabilities across 539 dependencies).
 - **Native Path Cleanup:** Removed the duplicate `dirs::download_dir()` fallback in `src/main.rs`.
 - **External Runtime Dependency Documentation:** Explicitly documented required optional system tools (`QPDF`, `Ghostscript`, `Tesseract`, `OpenSSL`, `LibreOffice`) across Linux, macOS, and Windows.
@@ -178,7 +178,7 @@ Prebuilt binaries bundle the AcroRust executable and PDFium. Some optional featu
 
 ---
 
-## Multilingual UI & On-Demand OCR Packs (v1.5.0)
+## Multilingual UI & On-Demand OCR Packs (v1.0)
 
 AcroRust stays lightweight by shipping with **English** and **Bengali** built in, while letting you download **13 additional languages on demand** directly from GitHub—no `sudo` or rebuild required.
 
